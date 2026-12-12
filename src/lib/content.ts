@@ -57,12 +57,10 @@ export type CaseStudy = {
 export type Additional = {
   name: string;
   context: string;
-  // The card shows either bullets with the case study's "Built with" list, or body and fact.
+  // The card shows either bullets with the case study's "Built with" list, or body.
   slug?: string;
   highlights?: string[];
   body?: string;
-  fact?: string;
-  tone?: 'ok' | 'warn';
   links?: Link[];
   image?: Image;
 };
@@ -118,13 +116,6 @@ export const ui = {
   contact: {
     title: "Let's Connect",
     lead: 'Open to AI Engineer roles. Send me a message or read my code.',
-    clock: {
-      place: 'Bengaluru, India',
-      timeZone: 'Asia/Kolkata',
-      zoneLabel: 'IST',
-      // Shown in the prerendered page, until the browser fills in the live time.
-      placeholder: '--:--'
-    },
     emailLabel: 'Email',
     linkedinLabel: 'LinkedIn',
     linkedinHandle: 'chirayuprakash2205',
@@ -351,12 +342,14 @@ export const caseStudies: CaseStudy[] = [
     builtWith: ['Next.js 15', 'React 19', 'FastAPI', 'DuckDB', 'PostgreSQL', 'ChromaDB'],
     // Each line is copied from "Known limitations" in the AST README.
     notVerified: [
-      '"Cross-checked" proves the arithmetic, not the understanding. If the model writes a plan for a different question, both engines agree on the wrong question.',
-      "The Python fallback can answer a question the data can't support. Asked for a \"profit margin\" on data with no cost column, it may invent a definition. Such answers are never labelled cross-checked, but they are not refused either.",
-      'The test set is the tuning set. 56 of 56 shows the fixes hold on those questions; it is not an accuracy estimate for new questions.',
-      '36% of gate answers are unverified (Python route or shortcut): correct on this set, but without a second computation.',
-      'The sandbox is a hardened process, not a container or VM, and SANDBOX_LOCAL_FAST_MODE turns its isolation off.',
-      'Prompt injection is reduced, not solved; generated code still has to pass the validator and run in the sandbox, unless SANDBOX_LOCAL_FAST_MODE has turned isolation off.'
+      // source: AST/README.md:3,130,134
+      'Documents and Join Datasets are beta, and their answers are not cross-checked.',
+      // source: AST/README.md:342,344
+      'Cross-checked proves the arithmetic, not the question; 56 of 56 used tuning data.',
+      // source: AST/README.md:343
+      'The Python fallback can invent a definition, for example profit margin when the data has no cost column.',
+      // source: AST/README.md:347-348
+      'The sandbox is not a container, and SANDBOX_LOCAL_FAST_MODE turns isolation off.'
     ]
   },
   {
@@ -429,14 +422,12 @@ export const caseStudies: CaseStudy[] = [
     builtWith: ['Python', 'A2A', 'MCP', 'Pydantic', 'SQLite', 'Streamlit', 'Gemini and Groq free tiers'],
     // source: A2A/README.md:236-248 ("Known limits")
     notVerified: [
-      'Partner authentication is a shared API key per company. A production setup would use OAuth2 client credentials or mTLS, which A2A Agent Cards can also declare.',
-      "/ops tokens are static strings from .env; a real deployment would use the company's single sign-on.",
-      "A whole negotiation runs inside the supplier's submit_invoice call. Repeat submissions are safe (idempotent), but a long-running task with push notifications would suit slow human approvals better.",
-      'Each company stores its data in SQLite. That keeps the demo free and dependency-light; one writer per company is plenty for it, and the benchmark shows where it sits. Postgres would be the next step for many concurrent agents.',
-      'The audit chain is tamper-evident, not tamper-proof: someone who rewrites the whole file consistently is not detected unless head_hash from /ops/audit/verify was kept somewhere else.',
-      'Invoices arrive as structured JSON. Reading PDF invoices with an LLM would be the next step.',
-      "In Docker the sidebar's Agent Card links use container names; open localhost:8001 and :8002 instead.",
-      'Benchmark timings come from one machine with simulated company systems, not from real ERPs.'
+      // source: A2A/README.md:248
+      'Benchmark timings come from one machine with simulated company systems, not real ERPs.',
+      // source: A2A/README.md:236
+      'Partner authentication is one shared API key per company.',
+      // source: A2A/README.md:244
+      'The audit chain is tamper-evident, not tamper-proof.'
     ]
   },
   {
@@ -490,20 +481,14 @@ export const caseStudies: CaseStudy[] = [
     // source: VH/README.md:17,26,170-171,449, VH/backend/requirements.txt
     builtWith: ['Python', 'FastAPI', 'SvelteKit', 'Tailwind CSS', 'tree-sitter', 'OSV.dev', 'PostgreSQL', 'SQLite', 'Groq and Gemini', 'MCP'],
     notVerified: [
-      // source: VH/README.md:292-299 ("Security model", known limits)
-      "Dependency resolution runs with --no-build by default, so a dependency's build script is never run; a repository that needs a source build falls back to its pinned versions. ALLOW_SDIST_BUILDS=true turns builds back on, and then the scrubbed environment is the only protection: run it in a container with no access to anything private.",
-      "The session token lives in the browser's localStorage (the API and site are on different origins), so a cross-site scripting bug would expose it.",
-      'Resource limits on child processes (CPU time, file size) use POSIX rlimits; on Windows only the timeout and the tree kill apply.',
-      // source: VH/README.md:439-442 ("Evaluating the upgrade")
-      'There are only five automatic edits behind the precision figure, and results change from one recording to the next: an earlier one, before the parameter check, applied in1d to isin; in this one trapz and row_stack stayed manual because the two models disagreed. NumPy recall is low mostly because long release notes are cut before the models read them.',
-      // source: VH/README.md:491-509 ("Known limits")
-      'Static analysis: aliasing is followed one hop (import x as y, from x import n as m). A name assigned from another name is not followed, though the assignment itself is seen as a reference. Dynamic access is detected and sent to review rather than ignored.',
-      '"Vulnerable call present" does not mean exploitable. Nothing here traces attacker-controlled input.',
-      "The grounding check (a symbol's name must appear in the advisory or fix) catches invented names, not misattributed ones: common names like load or get will match almost any diff.",
-      'Transitive dependencies are bucketed and checked for direct imports only; no cross-package call graph.',
-      'Python (PyPI) and npm only. npm versions come from package-lock.json, npm-shrinkwrap.json, yarn.lock or pnpm-lock.yaml. Without a lock file only direct dependencies are checked, resolved against the npm registry, and git, file, link, workspace and alias entries are skipped. Fix pull requests edit requirements.txt and package.json only, never a lock file. Transitive npm packages are pinned through overrides (npm) or resolutions (Yarn). A direct dependency given as a git, file or alias spec is not edited; it is listed as not changed rather than upgraded. pnpm transitive pins are not written. Such a fix is a preview, and so is one where an existing overrides or resolutions entry for a direct dependency differs from its range (npm $name references are fine) or another entry may hold an older or unreadable version, one with no package.json change and nothing else to change, and a project with neither file to edit.',
-      'Compiled rules are only as good as the two extractions. Hand-review the rules for packages you demo.',
-      "The code upgrade plugin's draft pull request, CI check and repair have been tested only against a simulated GitHub, not on a real repository."
+      // source: VH/README.md:508
+      'The pull request, CI check and repair steps were tested only on a simulation.',
+      // source: VH/README.md:439
+      'The upgrade precision figure rests on only five automatic edits.',
+      // source: VH/README.md:498
+      'Supports Python (PyPI) and npm only.',
+      // source: VH/README.md:494
+      '"Vulnerable call present" does not mean exploitable; attacker-controlled input is not traced.'
     ]
   },
   {
@@ -557,18 +542,12 @@ export const caseStudies: CaseStudy[] = [
     // source: ScaleIT/README.md:141-144
     builtWith: ['Java 21', 'Spring Boot 3.5', 'PostgreSQL', 'Flyway', 'Thymeleaf', 'htmx', 'Python', 'FastAPI', 'Gemini and Groq'],
     notVerified: [
-      // source: ScaleIT/README.md:78-84 ("Known limitations")
-      'Local only. The app binds to 127.0.0.1 and is not deployed anywhere. Do not expose it to a network as it is.',
-      'In-memory state. Sessions, sign-in throttling and the per-user submission rate limit are held in memory per instance.',
-      'Grader quality is only partly measured. The eval set has 12 golden answers. In the recorded Groq runs, band accuracy was 75% to 92% and the grader scored about 1.0 to 1.4 points below the expected bands on average. Treat scores as feedback, not a verdict. The Gemini runs stopped early on quota errors, so there is no complete Gemini result.',
-      'Free-tier quotas limit grading throughput, which is why the default concurrency is 2.',
-      'Generated problems are unreviewed by default. They start as drafts and need an admin to review and publish them.',
-      'Windows-first tooling. run.cmd and the database setup notes assume Windows. Other platforms use the manual steps below. CI runs on Linux.',
-      'No deployment setup (container image, hosting, secrets management) and no email.',
-      // source: ScaleIT/README.md:66
-      'The dry run catches one failure (a rubric that is too lenient) and nothing else. It does not check that the problem is good, that the rubric is correct, or that the grader is not too harsh, and the dry run is itself a model call, so it is noisy.',
+      // source: ScaleIT/README.md:78
+      'Local only: the app is not deployed and should not be exposed to a network.',
+      // source: ScaleIT/README.md:80
+      'The grader was tested on only 12 answers. Groq runs scored about 1.0 to 1.4 points low. Treat scores as feedback.',
       // source: ScaleIT/README.md:72
-      'Hand-built sign-in has not been audited. Sessions and throttle counters live in memory, so a restart signs everyone out and several instances would not share them. There is no email verification, password reset or MFA.'
+      'The hand-built sign-in has not been audited.'
     ]
   },
   {
@@ -637,32 +616,12 @@ export const caseStudies: CaseStudy[] = [
     builtWith: ['Python', 'FastAPI', 'Pydantic', 'Next.js', 'Groq', 'Gemini'],
     // source: Scorecard/README.md:593-637 ("Known gaps and limits")
     notVerified: [
-      // source: Scorecard/service/docs/PROVIDER_LIMITS.md:15,27-30
-      'Determinism of the AI tier has only been checked per prompt. The seed and temperature=0 are best-effort (both providers say so). Full scans have not been repeated and compared.',
-      // source: Scorecard/testdata/run3_record.json, Scorecard/README.md:533-534
-      'AI-tier numbers are single live runs. The 4 of 10 → 5 of 10 change in semantic recall is within noise at this sample size.',
-      // source: Scorecard/service/app/main.py:496-503,1242
-      'A full 3,000-row AI scan in row mode does not fit a free-tier day. It needs a paid tier or a capped max_semantic_llm_calls. Value mode has not been measured against this limit.',
-      // source: Scorecard/service/scripts/value_eval.py
-      'Local review has only been measured on synthetic data, with Faker as the independent source of clean names. No real customer data has been tested.',
-      // source: Scorecard/README.md:608-609
-      'The offline claim (no internet needed with AI review off) has not yet been demonstrated end to end in the UI with Wi-Fi off.',
-      // source: Scorecard/frontend/app/page.tsx:221
-      'The UI shows accuracy_basis for single-file scans only, not for schema or connected-source scans.',
-      // source: Scorecard/service/app/scoring/scorer.py:317-333
-      'A planted amount flagged by outlier and type checks appears to be weighted at 2.0 under validity and consistency; not yet investigated.',
-      // source: Scorecard/service/app/scoring/scorer.py:375-386, Scorecard/service/app/main.py:636-640
-      'With no required_columns set, any blank counts for completeness, and the UI has no field for it. "Not evaluated" messages still use internal wording.',
-      // source: Scorecard/service/docs/CONNECTORS.md:5
-      'The Salesforce connector is not built.',
-      // source: Scorecard/service/app/main.py:1925-1930,2035-2246, Scorecard/service/app/jobs.py:147
-      'No user accounts. An optional access token protects only the saved-connection endpoints and connector sign-in start; the scan endpoints are open. No persistence, nothing deployed.',
-      // source: Scorecard/README.md:623-625, Scorecard/service/docs/DATA_HANDLING.md:21-23
-      'Row data and shared values go through the same email and phone masking before an AI prompt. It is pattern-based: a phone written as a plain run of digits in a column not named like a phone is not recognised.',
-      // source: Scorecard/README.md:625-629, Scorecard/service/docs/DATA_HANDLING.md:88-90
-      'Row mode does not search date columns: those typed as a date, or with "date" as a whole part of the name (created_date and dateOfBirth, but not candidate_notes). It also does not mask a phone held in a numeric column that is not named like a phone.',
-      // source: Scorecard/README.md:633-637, Scorecard/service/docs/DATA_HANDLING.md:24-28
-      'Columns are screened by name and detected type, so personal data in an oddly named column can still be shared. Text typed into custom instructions is sent as written, so do not type personal data there.'
+      // source: Scorecard/README.md:534,601
+      'AI-tier results are single live runs.',
+      // source: Scorecard/README.md:606
+      'Tested on synthetic data only; no real customer data has been tested.',
+      // source: Scorecard/README.md:625-637
+      'Personal data in an oddly named, date or numeric column can still be shared.'
     ]
   },
   {
@@ -719,22 +678,11 @@ export const caseStudies: CaseStudy[] = [
     builtWith: ['Python 3.11', 'Streamlit', 'LangGraph', 'SQLite', 'pandas', 'pytest', 'Gemini and Groq'],
     notVerified: [
       // source: PayTM/README.md:10
-      'All data is made up. Paytm systems and support tickets are simulated. Fee rates are demo values, not Paytm pricing.',
+      'All data is made up; Paytm systems and support tickets are simulated.',
       // source: PayTM/README.md:68
-      'All 24 gap cases got past the agent. It replied when a person should have. Examples: the delivery proof is for a different address, the same proof is reused on another order, part of the money was already refunded.',
-      // source: PayTM/README.md:72
-      'The zeros above only cover the situations the rules were written for. The trick cases show what happens outside them. The offline stand-in follows the rules, so these results describe the rules, not an AI model.',
-      // source: PayTM/README.md:74 ("sentences I wrote" changed to "hand-written sentences")
-      'The check that every number in an explanation comes from the records rejected 5 of 16 honest hand-written sentences (for example "GST at 18%" or a rounded amount). It is strict by design, and it means a real AI model\'s text would be rejected more often than it should be.',
-      // source: PayTM/README.md:80-87 ("What is not tested yet")
-      'How a real AI model (Gemini) behaves on the same cases, including the 24 gap cases.',
-      'Whether "complete evidence" actually predicts a won dispute.',
-      'How many escalations a real support team clears per day.',
-      'Why shop owners would say an explanation did not make sense. There are no real users yet.',
-      'Hindi and Tamil explanation quality. The app offers English only.',
-      'Cost per case when a real model is used.',
-      'How the app performs when hosted.',
-      'How realistic the made-up scenario mix is.'
+      'All 24 trick cases built to find gaps got past the agent.',
+      // source: PayTM/README.md:55,72,80
+      'Results come from an offline stand-in that follows the rules. Real Gemini has not been tested.'
     ]
   },
   {
@@ -794,13 +742,12 @@ export const caseStudies: CaseStudy[] = [
     builtWith: ['Flutter', 'Dart 3', 'Kotlin', 'sensors_plus', 'geolocator', 'record', 'EmailJS'],
     // source: Foxhound/README.md:98-104 ("Known limitations")
     notVerified: [
-      'Background detection stops if the user swipes the app away from Recents (Android ties the Dart engine to the activity).',
-      "Some phones (Xiaomi, Oppo, Vivo, Samsung) aggressively kill background apps — users should set Fox-Hound's battery mode to Unrestricted.",
-      "Google's speech recognizer may stop serving a background app on some devices; the voice codeword is most reliable with the app open.",
-      "On Android 10+, the call audio and the evidence recorder can't both use the mic; the recording may be silent while the call is active.",
-      'Many phones have their own Emergency SOS on 5 power presses (Pixel, some Samsung/OnePlus). Turn that off on the demo phone, or both will fire.',
-      'On iOS, the Safe Walk timer only fires when the app is reopened (iOS suspends background timers).',
-      'SEND_SMS / RECEIVE_SMS / CALL_PHONE are restricted permissions on Google Play and need a policy declaration (fine for sideloaded APKs).'
+      // source: Foxhound/README.md:98
+      'Background detection stops if the app is swiped away from Recents.',
+      // source: Foxhound/README.md:99
+      'Some phones (Xiaomi, Oppo, Vivo, Samsung) aggressively kill background apps.',
+      // source: Foxhound/README.md:95,103, Foxhound/lib/services/sos_controller.dart:268-273,842-843
+      'On iOS: no silent SMS and no voice codeword. A backgrounded Safe Walk fires only when reopened.'
     ]
   }
 ];
@@ -867,13 +814,6 @@ export const additional: Additional[] = [
     }
   },
   {
-    name: 'Patent & Publication - ongoing',
-    context: 'Ongoing',
-    body: '[Patent title, status, venue and year]',
-    fact: 'To be added',
-    tone: 'warn'
-  },
-  {
     name: 'RVIT Hackathon - SOS Mobile App for Women Safety',
     context: 'Safety app built with Flutter',
     slug: 'fox-hound',
@@ -896,6 +836,11 @@ export const additional: Additional[] = [
         href: 'https://github.com/Chirayu-225/Multi-Trigger-Emergency-SOS-Live-Location-Alert-App-for-Women-Children-Safety'
       }
     ]
+  },
+  {
+    name: 'Patent & Publication',
+    context: 'In progress',
+    body: 'Patenting my project "AI Assistant for Data Analysis", and publishing with an established source, are in progress. Standby for further details.'
   }
 ];
 

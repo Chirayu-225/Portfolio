@@ -1,13 +1,10 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
   import ContactIcon from '#lib/components/ContactIcon.svelte';
   import TileIcon from '#lib/components/TileIcon.svelte';
   import { about, additional, caseStudies, profile, projects, skills, ui } from '#lib/content';
   import type { Image } from '#lib/content';
 
   const builtWith = (slug: string) => caseStudies.find((study) => study.slug === slug)?.builtWith ?? [];
-
-  const { clock } = ui.contact;
 
   const contactTiles = [
     {
@@ -29,23 +26,6 @@
       href: profile.github
     }
   ] as const;
-
-  // The page is prerendered, so the time is only filled in once it runs in a browser.
-  let time = $state(clock.placeholder);
-
-  onMount(() => {
-    const format = new Intl.DateTimeFormat('en-US', {
-      timeZone: clock.timeZone,
-      hour: 'numeric',
-      minute: '2-digit',
-      hour12: true
-    });
-    // Some browsers put a narrow no-break space before AM/PM.
-    const tick = () => (time = format.format(new Date()).replace(/\u202f/g, ' '));
-    tick();
-    const timer = setInterval(tick, 20_000);
-    return () => clearInterval(timer);
-  });
 </script>
 
 <svelte:head>
@@ -143,7 +123,6 @@
           </ul>
         {:else}
           <p class="add-body">{item.body}</p>
-          <span class="pill pill-{item.tone}">{item.fact}</span>
         {/if}
         {#if item.links}
           <div class="row-links">
@@ -198,13 +177,6 @@
   <div class="contact-intro">
     <h2 id="contact-title">{ui.contact.title}</h2>
     <p class="contact-lead">{ui.contact.lead}</p>
-    <div class="clock">
-      <ContactIcon id="clock" />
-      <div>
-        <p class="clock-place">{clock.place}</p>
-        <p class="clock-time">{time} {clock.zoneLabel}</p>
-      </div>
-    </div>
   </div>
   <ul class="contact-tiles">
     {#each contactTiles as tile}

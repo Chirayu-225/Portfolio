@@ -1,5 +1,5 @@
 <script lang="ts">
-  let { id }: { id: 'clock' | 'email' | 'linkedin' | 'github' | 'chevron' } = $props();
+  let { id }: { id: 'email' | 'linkedin' | 'github' | 'chevron' } = $props();
 </script>
 
 <svg
@@ -13,10 +13,7 @@
   stroke-linejoin="round"
   aria-hidden="true"
 >
-  {#if id === 'clock'}
-    <circle cx="12" cy="12" r="9" />
-    <path d="M12 7v5l3 2" />
-  {:else if id === 'email'}
+  {#if id === 'email'}
     <rect x="3" y="5" width="18" height="14" rx="2" />
     <path d="M3 7l9 6 9-6" />
   {:else if id === 'linkedin'}
