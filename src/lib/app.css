@@ -77,7 +77,6 @@ body,
 .card,
 .btn,
 .pill,
-.notice,
 .toggle,
 .proof,
 .row,
@@ -345,17 +344,6 @@ img {
   padding: 24px;
 }
 
-.notice {
-  background: var(--ok-bg);
-  color: var(--ok-text);
-  border-radius: 4px;
-  padding: 14px 16px;
-  font-family: var(--font-ui);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
 /* Sections ---------------------------------------------------------------- */
 .section {
   padding-top: 24px;
@@ -388,18 +376,36 @@ img {
   line-height: 1.05;
 }
 
-.row-outcome {
+.card-bullets {
+  list-style: disc;
+  display: grid;
+  gap: 8px;
+  max-width: 38em;
   margin-top: 20px;
-  max-width: 34em;
+  padding-left: 22px;
 }
 
-.row-stack {
-  margin-top: 16px;
+.tag-title {
   font-family: var(--font-ui);
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--muted2);
-  max-width: 44em;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.tag {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .row-links {
@@ -456,28 +462,24 @@ img {
   width: 100%;
 }
 
-.proofs .shot {
-  margin-top: 8px;
+/* Card thumbnails --------------------------------------------------------- */
+.thumb {
+  display: block;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
 }
 
 /* Additional -------------------------------------------------------------- */
-.add-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 48px var(--gap);
-  align-items: start;
-}
-
-.add-item {
-  border-top: 2px solid var(--ink);
-  padding-top: 24px;
-}
-
-.add-item h3 {
-  font-size: 28px;
-  line-height: 1.1;
-}
-
 .add-context {
   margin-top: 10px;
   font-family: var(--font-ui);
@@ -491,16 +493,8 @@ img {
   max-width: 34em;
 }
 
-.add-item .pill {
+.add-body + .pill {
   margin-top: 18px;
-}
-
-.add-item .row-links {
-  margin-top: 16px;
-}
-
-.add-item .shot {
-  margin-top: 20px;
 }
 
 /* About ------------------------------------------------------------------- */
@@ -893,7 +887,6 @@ img {
     padding-top: 24px;
   }
 
-  .add-grid,
   .about-grid,
   .contact {
     grid-template-columns: minmax(0, 1fr);
@@ -957,7 +950,6 @@ img {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
-  margin-bottom: 20px;
 }
 
 .tile {

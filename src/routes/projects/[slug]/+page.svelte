@@ -47,33 +47,45 @@
   </ol>
 </section>
 
-{#if study.diagram}
-  <section class="wrap project-block" aria-labelledby="diagram-title">
-    <h2 id="diagram-title">{ui.project.diagramTitle}</h2>
-    <FlowDiagram rows={study.diagram} />
-  </section>
-{/if}
+{#snippet diagram()}
+  {#if study.diagram}
+    <section class="wrap project-block" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">{ui.project.diagramTitle}</h2>
+      <FlowDiagram rows={study.diagram} />
+    </section>
+  {/if}
+{/snippet}
 
-{#if study.screenshots.length}
-  <section class="wrap project-block" aria-labelledby="shots-title">
-    <h2 id="shots-title">{ui.project.screenshotsTitle}</h2>
-    <div class="shots">
-      {#each study.screenshots as shot}
-        <figure style="margin:0">
-          <img
-            class="shot"
-            src={shot.src}
-            alt={shot.alt}
-            width={shot.width}
-            height={shot.height}
-            loading="lazy"
-            decoding="async"
-          />
-          {#if shot.caption}<figcaption>{shot.caption}</figcaption>{/if}
-        </figure>
-      {/each}
-    </div>
-  </section>
+{#snippet shots()}
+  {#if study.screenshots.length}
+    <section class="wrap project-block" aria-labelledby="shots-title">
+      <h2 id="shots-title">{ui.project.screenshotsTitle}</h2>
+      <div class="shots">
+        {#each study.screenshots as shot}
+          <figure style="margin:0">
+            <img
+              class="shot"
+              src={shot.src}
+              alt={shot.alt}
+              width={shot.width}
+              height={shot.height}
+              loading="lazy"
+              decoding="async"
+            />
+            {#if shot.caption}<figcaption>{shot.caption}</figcaption>{/if}
+          </figure>
+        {/each}
+      </div>
+    </section>
+  {/if}
+{/snippet}
+
+{#if study.screenshotsFirst}
+  {@render shots()}
+  {@render diagram()}
+{:else}
+  {@render diagram()}
+  {@render shots()}
 {/if}
 
 <section class="wrap project-block" aria-labelledby="built-title">

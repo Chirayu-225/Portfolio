@@ -19,6 +19,8 @@ export type Project = {
   slug: string;
   name: string;
   outcome: string;
+  // Bullets on the home card.
+  highlights: string[];
   stack: string;
   proof: Proof[];
   links: Link[];
@@ -45,6 +47,8 @@ export type CaseStudy = {
   flowTitle?: string;
   steps: Step[];
   screenshots: Image[];
+  // Puts the screenshots above the diagram.
+  screenshotsFirst?: boolean;
   diagram?: DiagramRow[];
   builtWith: string[];
   notVerified: string[];
@@ -53,9 +57,12 @@ export type CaseStudy = {
 export type Additional = {
   name: string;
   context: string;
-  body: string;
-  fact: string;
-  tone: 'ok' | 'warn';
+  // The card shows either bullets with the case study's "Built with" list, or body and fact.
+  slug?: string;
+  highlights?: string[];
+  body?: string;
+  fact?: string;
+  tone?: 'ok' | 'warn';
   links?: Link[];
   image?: Image;
 };
@@ -86,18 +93,17 @@ export const ui = {
   allProjects: 'All projects',
   hero: {
     title: 'I build Data driven, AI powered software systems',
-    lead: 'I am a software and AI engineer in Bengaluru. In my projects the model decides and plain code checks, so a wrong number is never shown as verified.',
+    lead: 'Software & AI Engineer in Bengaluru who likes building scalable systems incepted through Data Driven Research.',
     primary: { label: 'See my projects', href: '/#projects' }
   },
   tiles: [
-    { id: 'software', label: 'Software engineering' },
-    { id: 'ai', label: 'AI engineering' },
-    { id: 'data', label: 'Data' }
+    { id: 'software', label: 'Software Design' },
+    { id: 'ai', label: 'AI Engineering' },
+    { id: 'data', label: 'Data driven Insights' }
   ],
-  notice: 'Every answer is checked before it is shown.',
   projects: {
     title: 'Projects',
-    lead: 'Four systems, each built around one rule: say what was checked, and what was not.',
+    lead: 'My personal pitched solutions to existing problems.',
     caseStudy: 'Case study'
   },
   additional: {
@@ -141,6 +147,16 @@ export const projects: Project[] = [
     name: 'AI Assistant for Data Analysis',
     outcome:
       'An AI automated pipeline for data analysis. It takes questions in natural language, such as "Show me sales in PRODUCTLINE", turns them into a query plan or code, runs any generated code in its own sandbox and shows a table, number or chart.',
+    highlights: [
+      // source: AST/README.md:85,88,116
+      'Ask a question in plain English, such as "Show me sales in PRODUCTLINE". The system plans the query, runs it and shows a table, number or chart. Any generated code runs in its own sandbox.',
+      // source: AST/AST NextJS/components/CsvAnalysisTab.tsx:394, AST/README.md:117,125
+      'Spreadsheet analysis: it cleans the data first with fixed rules (an AI review is optional), analyses it and draws charts.',
+      // source: AST/README.md:130-131, AST/AST NextJS/components/RagResultDisplay.tsx:44-45
+      'Document intelligence (RAG, beta): upload documents and ask questions. Answers show source chips.',
+      // source: AST/README.md:85,90, AST/AST 2.0/analysis/query_plan.py:356,418-424
+      'SQL with DuckDB: most questions become a DuckDB query. "How this was computed" shows the SQL or code behind each calculated spreadsheet answer.'
+    ],
     stack: 'Next.js 15, React 19, FastAPI, DuckDB, PostgreSQL, ChromaDB',
     proof: [
       {
@@ -159,7 +175,7 @@ export const projects: Project[] = [
     ],
     image: {
       src: '/images/03-answer.png',
-      alt: 'The assistant answering "What is the total revenue by region?" with a result table of four regions.',
+      alt: 'Answer table in the data analysis assistant',
       width: 1440,
       height: 900
     }
@@ -169,6 +185,20 @@ export const projects: Project[] = [
     name: "Procure-to-Pay A2A: two companies' agents settle invoice disputes",
     outcome:
       "A supplier's agent and a buyer's agent negotiate a mismatched invoice over A2A until they agree, a person approves, or the case is escalated. Neither agent can see the other company's data.",
+    highlights: [
+      // source: A2A/README.md:5
+      'Two companies, two agents: a buyer agent (accounts payable) and a supplier agent (accounts receivable). Each has its own database and MCP server.',
+      // source: A2A/README.md:8,27-28, A2A/common/a2a_kit.py:54,80-93
+      "The agents talk over the A2A protocol. Each one publishes an Agent Card and checks partner API keys. Neither sees the other company's data.",
+      // source: A2A/README.md:6-7, A2A/buyer/policy.py:10
+      'A three-way match (order, receipt, invoice) finds the mismatch on an invoice.',
+      // source: A2A/README.md:29-30, A2A/supplier/agent.py:188,233
+      'Each dispute is one A2A task. It moves from submitted to working to input-required to completed.',
+      // source: A2A/README.md:33-34, A2A/buyer/agent.py:71
+      'Rules make the decision. The language model only writes the notes.',
+      // source: A2A/common/config.py:82, A2A/dashboard/app.py:120,175-176
+      'A person approves credits above a set limit. A Streamlit dashboard shows every step.'
+    ],
     stack: 'Python, A2A, MCP, Streamlit, Gemini and Groq free tiers',
     proof: [
       { value: '2 companies', label: 'each with its own agent, database and MCP server' },
@@ -184,13 +214,31 @@ export const projects: Project[] = [
         label: 'GitHub',
         href: 'https://github.com/Chirayu-225/Cross-Company-Invoice-Dispute-Resolution-with-A2A-Engineering'
       }
-    ]
+    ],
+    image: {
+      src: '/images/05-a2a-dispute.png',
+      alt: 'Dispute waiting for approval on the A2A dashboard',
+      width: 1440,
+      height: 900
+    }
   },
   {
     slug: 'dependency-triage-agent',
     name: 'Dependency Triage and Upgrade Agent',
     outcome:
       'Finds the dependency vulnerabilities your code can actually trigger, shows the lines that prove it, and drafts the upgrade. A person approves every change.',
+    highlights: [
+      // source: VH/README.md:8-9
+      'Paste a public GitHub repository. The agent finds which dependency advisories its Python or JavaScript/TypeScript code can actually trigger.',
+      // source: VH/README.md:10,128
+      'Each reachable finding shows its proof: the file and line that calls the risky code. The agent then drafts the upgrade.',
+      // source: VH/README.md:10-12, VH/backend/app/plugins/code_upgrade/migrate.py:77-124
+      'Code upgrade mode: give a repository, a PyPI package and a target version. Two models read the release notes without seeing each other. Only renames that both list and confirm are applied.',
+      // source: VH/README.md:12-13, VH/backend/app/plugins/code_upgrade/__init__.py:183,202,510
+      'The rest becomes a file:line checklist. The agent drafts a pull request, and can read CI results and propose a repair.',
+      // source: VH/README.md:13-14, VH/backend/app/chassis/core.py:132-135, VH/backend/app/plugins/vuln_triage/tools.py:232-233
+      'A person approves every write. The agent never merges, and the repository code never runs on the server.'
+    ],
     stack: 'SvelteKit, FastAPI, PostgreSQL, OSV.dev, tree-sitter',
     proof: [
       {
@@ -210,7 +258,7 @@ export const projects: Project[] = [
     image: {
       src: '/images/02-run-overview.png',
       // source: VH/README.md:36-38,44 (sample data, so no numbers are quoted)
-      alt: 'A finished sample run with a stage stepper, verdict counts and one square per scanner alert.',
+      alt: 'Overview of a dependency triage run',
       width: 1280,
       height: 900
     }
@@ -220,6 +268,16 @@ export const projects: Project[] = [
     name: 'System Design Practise Platform (LeetCode Inspired)',
     outcome:
       'A system-design practice site. You write an answer, and an AI grader scores it, explains each score and writes an improved version.',
+    highlights: [
+      // source: ScaleIT/README.md:5,12
+      'A LeetCode-style practice site for system design. Pick a problem by domain (DBMS, SDE, AI Engineering, AI Security) and level.',
+      // source: ScaleIT/README.md:13,35, ScaleIT/grader/app/providers.py:65-66,151
+      'Write your answer in the browser. A Python grader service scores it with Gemini, and switches to Groq if Gemini is rate-limited or down.',
+      // source: ScaleIT/README.md:14-15, ScaleIT/app/src/main/java/dev/scaleit/jobs/JobRunner.java:116
+      'The grader explains each score and writes an improved answer or the additions it is missing. The Java app computes the overall score, not the model.',
+      // source: ScaleIT/README.md:5, ScaleIT/app/src/main/java/dev/scaleit/jobs/JobQueue.java:58, ScaleIT/app/src/main/java/dev/scaleit/domain/Attempt.java:41
+      'Every grade is a durable job in PostgreSQL, so a crash or a double click does not lose a grade or apply it twice.'
+    ],
     stack: 'Spring Boot, PostgreSQL, Thymeleaf, htmx, FastAPI grader',
     proof: [
       {
@@ -244,7 +302,7 @@ export const projects: Project[] = [
     ],
     image: {
       src: '/images/board.png',
-      alt: 'The problem board, with filters for domain, level, topic and status above a list of system design problems.',
+      alt: 'Problem board of the practice site',
       width: 1400,
       height: 960
     }
@@ -340,7 +398,17 @@ export const caseStudies: CaseStudy[] = [
       // source: A2A/README.md:7-8
       { label: 'Close', note: 'The agents agree, a person approves, or the case is escalated.' }
     ],
-    screenshots: [],
+    screenshotsFirst: true,
+    screenshots: [
+      {
+        src: '/images/05-a2a-dispute.png',
+        // source: A2A/dashboard/app.py:120-135 (demo data, template notes, no LLM)
+        alt: "The demo dashboard with a dispute waiting for a person to approve a credit, above the buyer's and supplier's own invoice lists.",
+        width: 1440,
+        height: 900,
+        caption: 'The demo dashboard with a dispute waiting for approval. Made-up data, no language model.'
+      }
+    ],
     // source: A2A/README.md:10-26
     diagram: [
       { nodes: ['Streamlit dashboard, observer only'] },
@@ -542,7 +610,17 @@ export const caseStudies: CaseStudy[] = [
       // source: Scorecard/README.md:72
       { label: 'Score', note: 'Five metrics and one overall score. An unchecked metric is never shown as 100.' }
     ],
-    screenshots: [],
+    screenshots: [
+      {
+        src: '/images/06-scorecard-scan.png',
+        // source: Scorecard/testdata/leads_300.csv, scanned with AI review off
+        alt: 'A scan of a 300-row demo leads file: 81.3 per cent of rows fit for use, AI review off and no data sent externally.',
+        width: 1440,
+        height: 900,
+        caption: 'A scan of a made-up 300-row leads file with AI review off.'
+      }
+    ],
+    screenshotsFirst: true,
     // source: Scorecard/README.md:134-137, Scorecard/service/docs/CONNECTORS.md:4-5
     diagram: [
       { nodes: ['CSV upload, MySQL, PostgreSQL, SQLite or Google Drive'] },
@@ -731,25 +809,49 @@ export const additional: Additional[] = [
   {
     name: 'Data Quality Scorecard - PoC',
     context: 'Proof of concept, built with an industry mentor at Salesforce',
-    // source: Scorecard/service/docs/CONNECTORS.md:4-5, Scorecard/service/app/scoring/headline.py, Scorecard/README.md:70,76
-    body: 'Reads CSV uploads, MySQL, PostgreSQL, SQLite and Google Drive, and reports "rows fit for use" as the headline score. A local review tier sends no data out, and the AI review is opt-in.',
-    // source: Scorecard/README.md:404-405,555
-    fact: '56 planted problems, 3 of 3 injection rows quarantined',
-    tone: 'ok',
+    slug: 'data-quality-scorecard',
+    highlights: [
+      // source: Scorecard/service/app/scoring/headline.py:1, Scorecard/service/app/connectors/sql_connector.py:59, Scorecard/service/app/connectors/registry.py:36
+      'Loads a table from CSV, MySQL, PostgreSQL, SQLite or Google Drive and reports one headline score: rows fit for use.',
+      // source: Scorecard/README.md:69
+      'First, fixed rule checks find duplicates, blanks, outliers and bad formats.',
+      // source: Scorecard/README.md:70
+      'Then a local value review runs. It uses no AI, and no data leaves the machine.',
+      // source: Scorecard/README.md:71,78, Scorecard/service/app/agent/verifier.py:10-11
+      'Last, an optional AI review: one model flags problems and a second model from a different vendor checks each flag. Recognised emails and phones are masked first.',
+      // source: Scorecard/README.md:72,83
+      'Prompt-injection rows are quarantined. A check that did not run shows as not evaluated, never as a full score.'
+    ],
     links: [
       { label: 'Case study', href: '/projects/data-quality-scorecard' },
       {
         label: 'GitHub',
         href: 'https://github.com/Chirayu-225/Data-Quality-Dashboard-with-Agentic-Evaluation'
       }
-    ]
+    ],
+    image: {
+      src: '/images/06-scorecard-scan.png',
+      alt: 'Scorecard result for a demo leads file',
+      width: 1440,
+      height: 900
+    }
   },
   {
     name: 'PayTM Buildathon - Merchant Settlement and Dispute Agent',
     context: 'Paytm Build for India AI Hackathon',
-    body: "Explains every rupee missing from a shop's payout and answers customer disputes on its own, but only when every safety check passes.",
-    fact: '7 safety checks must all pass',
-    tone: 'ok',
+    slug: 'paytm-settlement-dispute-agent',
+    highlights: [
+      // source: PayTM/README.md:3,8
+      'Two jobs in one pipeline: a payout check and a dispute agent.',
+      // source: PayTM/README.md:5,16, PayTM/screens/case_payout.py:25
+      'Payout check: explains every rupee missing from a shop payout, with a money bridge from sales to the bank.',
+      // source: PayTM/README.md:6, PayTM/disputes/gate.py:37-72
+      'Dispute agent: collects proof for a customer dispute and replies on its own only when every safety check passes. Checks cover evidence, amount limit, time before the deadline, matching records, cited claims and hidden instructions in customer text.',
+      // source: PayTM/screens/inbox.py:43, PayTM/disputes/llm_steps.py:17,85-86
+      'Anything unclear goes to a person, earliest deadline first. The AI model can only say no to a reply, never force one through.',
+      // source: PayTM/README.md:10
+      'All data is made up.'
+    ],
     links: [
       { label: 'Case study', href: '/projects/paytm-settlement-dispute-agent' },
       {
@@ -759,7 +861,7 @@ export const additional: Additional[] = [
     ],
     image: {
       src: '/images/01-payout-case.png',
-      alt: 'A payout case showing 457 rupees missing from a bank payment, with a breakdown of sales, fees and the gap.',
+      alt: 'Payout case showing money missing from a bank payment',
       width: 1280,
       height: 900
     }
@@ -774,9 +876,19 @@ export const additional: Additional[] = [
   {
     name: 'RVIT Hackathon - SOS Mobile App for Women Safety',
     context: 'Safety app built with Flutter',
-    body: 'Detects a fall or struggle on its own and alerts trusted contacts with live location, even if the phone is never touched.',
-    fact: 'Duress PIN looks like it cancels the alert',
-    tone: 'ok',
+    slug: 'fox-hound',
+    highlights: [
+      // source: Foxhound/lib/screens/safe_walk_screen.dart:58,99, Foxhound/lib/services/sos_controller.dart:48, Foxhound/lib/screens/fake_call_screen.dart:13
+      'Before: Safe Walk. Set "Home in 20 min", and if you do not check in, the alert starts by itself. A fake incoming call gives a polite way out.',
+      // source: Foxhound/lib/services/distress_detector.dart:5-14, Foxhound/android/app/src/main/kotlin/com/foxhound/safety/GuardService.kt:29,43, Foxhound/lib/screens/stealth_screen.dart:57
+      'Detect: the phone reads its accelerometer to spot a fall or struggle. On Android, a voice codeword or five power-button presses on a locked phone also start an alert, as does holding the stealth screen.',
+      // source: Foxhound/lib/services/alert_service.dart:69,90,105, Foxhound/lib/services/places_service.dart:38-44
+      'During: SMS with live location to trusted contacts, email, audio evidence, an auto-call to your first contact, and the nearest police station and hospital from OpenStreetMap.',
+      // source: Foxhound/lib/screens/safe_walk_screen.dart:26-27, Foxhound/README.md:33
+      'A duress PIN looks like a normal check-in but starts a silent alert.',
+      // source: Foxhound/README.md:46,41, Foxhound/lib/services/alert_messages.dart:47-51
+      'After: contacts get an all-clear SMS and the app keeps an incident log. Alerts are available in English, Hindi and Kannada.'
+    ],
     links: [
       { label: 'Case study', href: '/projects/fox-hound' },
       {

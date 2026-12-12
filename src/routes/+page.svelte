@@ -2,8 +2,10 @@
   import { onMount } from 'svelte';
   import ContactIcon from '#lib/components/ContactIcon.svelte';
   import TileIcon from '#lib/components/TileIcon.svelte';
-  import ProofList from '#lib/components/ProofList.svelte';
-  import { about, additional, profile, projects, skills, ui } from '#lib/content';
+  import { about, additional, caseStudies, profile, projects, skills, ui } from '#lib/content';
+  import type { Image } from '#lib/content';
+
+  const builtWith = (slug: string) => caseStudies.find((study) => study.slug === slug)?.builtWith ?? [];
 
   const { clock } = ui.contact;
 
@@ -69,10 +71,34 @@
           </li>
         {/each}
       </ul>
-      <p class="notice">{ui.notice}</p>
     </div>
   </div>
 </section>
+
+{#snippet side(slug: string, image: Image | undefined, tags: string[])}
+  <div class="span5 proofs">
+    {#if image}
+      <a class="thumb" href={`/projects/${slug}`}>
+        <img
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+    {/if}
+    <div>
+      <h4 class="tag-title">{ui.project.builtWithTitle}</h4>
+      <ul class="tags">
+        {#each tags as tag}
+          <li class="tag">{tag}</li>
+        {/each}
+      </ul>
+    </div>
+  </div>
+{/snippet}
 
 <section class="wrap section" id="projects" aria-labelledby="projects-title">
   <div class="section-head">
@@ -83,28 +109,18 @@
     <article class="row grid12">
       <div class="span7">
         <h3>{project.name}</h3>
-        <p class="row-outcome">{project.outcome}</p>
-        <p class="row-stack">{project.stack}</p>
+        <ul class="card-bullets">
+          {#each project.highlights as item}
+            <li>{item}</li>
+          {/each}
+        </ul>
         <div class="row-links">
           {#each project.links as link}
             <a href={link.href}>{link.label}</a>
           {/each}
         </div>
       </div>
-      <div class="span5 proofs">
-        <ProofList items={project.proof} />
-        {#if project.image}
-          <img
-            class="shot"
-            src={project.image.src}
-            alt={project.image.alt}
-            width={project.image.width}
-            height={project.image.height}
-            loading="lazy"
-            decoding="async"
-          />
-        {/if}
-      </div>
+      {@render side(project.slug, project.image, project.stack.split(', '))}
     </article>
   {/each}
 </section>
@@ -114,13 +130,21 @@
     <h2 id="additional-title">{ui.additional.title}</h2>
     <p>{ui.additional.lead}</p>
   </div>
-  <div class="add-grid">
-    {#each additional as item}
-      <article class="add-item">
+  {#each additional as item}
+    <article class="row grid12">
+      <div class="span7">
         <h3>{item.name}</h3>
         <p class="add-context">{item.context}</p>
-        <p class="add-body">{item.body}</p>
-        <span class="pill pill-{item.tone}">{item.fact}</span>
+        {#if item.highlights}
+          <ul class="card-bullets">
+            {#each item.highlights as highlight}
+              <li>{highlight}</li>
+            {/each}
+          </ul>
+        {:else}
+          <p class="add-body">{item.body}</p>
+          <span class="pill pill-{item.tone}">{item.fact}</span>
+        {/if}
         {#if item.links}
           <div class="row-links">
             {#each item.links as link}
@@ -128,20 +152,12 @@
             {/each}
           </div>
         {/if}
-        {#if item.image}
-          <img
-            class="shot"
-            src={item.image.src}
-            alt={item.image.alt}
-            width={item.image.width}
-            height={item.image.height}
-            loading="lazy"
-            decoding="async"
-          />
-        {/if}
-      </article>
-    {/each}
-  </div>
+      </div>
+      {#if item.slug}
+        {@render side(item.slug, item.image, builtWith(item.slug))}
+      {/if}
+    </article>
+  {/each}
 </section>
 
 <section class="about" id="about" aria-labelledby="about-title">
