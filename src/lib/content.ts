@@ -64,9 +64,7 @@ export const profile = {
   name: 'Chirayu Prakash',
   email: 'chirayuprakash225@gmail.com',
   linkedin: 'https://www.linkedin.com/in/chirayuprakash2205/',
-  github: 'https://github.com/Chirayu-225',
-  // Put your resume at static/resume.pdf and this link will work.
-  resume: '/resume.pdf'
+  github: 'https://github.com/Chirayu-225'
 };
 
 export const ui = {
@@ -89,8 +87,7 @@ export const ui = {
   hero: {
     title: 'I build Data driven, AI powered software systems',
     lead: 'I am a software and AI engineer in Bengaluru. In my projects the model decides and plain code checks, so a wrong number is never shown as verified.',
-    primary: { label: 'See my projects', href: '/#projects' },
-    secondary: { label: 'Download resume', href: '/resume.pdf' }
+    primary: { label: 'See my projects', href: '/#projects' }
   },
   tiles: [
     { id: 'software', label: 'Software engineering' },
@@ -114,7 +111,7 @@ export const ui = {
   },
   contact: {
     title: "Let's Connect",
-    lead: 'Open to AI Engineer roles. Send me a message, read my code, or download my resume.',
+    lead: 'Open to AI Engineer roles. Send me a message or read my code.',
     clock: {
       place: 'Bengaluru, India',
       timeZone: 'Asia/Kolkata',
@@ -122,7 +119,6 @@ export const ui = {
       // Shown in the prerendered page, until the browser fills in the live time.
       placeholder: '--:--'
     },
-    resumeLabel: 'Download resume',
     emailLabel: 'Email',
     linkedinLabel: 'LinkedIn',
     linkedinHandle: 'chirayuprakash2205',

@@ -57,7 +57,6 @@
     <p class="lead">{ui.hero.lead}</p>
     <div class="btn-row">
       <a class="btn btn-fill" href={ui.hero.primary.href}>{ui.hero.primary.label}</a>
-      <a class="btn btn-line" href={ui.hero.secondary.href}>{ui.hero.secondary.label}</a>
     </div>
   </div>
   <div class="span5">
@@ -190,7 +189,6 @@
         <p class="clock-time">{time} {clock.zoneLabel}</p>
       </div>
     </div>
-    <a class="btn btn-fill" href={profile.resume}>{ui.contact.resumeLabel}</a>
   </div>
   <ul class="contact-tiles">
     {#each contactTiles as tile}

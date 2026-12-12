@@ -278,16 +278,6 @@ img {
   filter: brightness(0.92);
 }
 
-.btn-line {
-  background: transparent;
-  color: var(--ink);
-}
-
-.btn-line:hover {
-  background: var(--ink);
-  color: var(--bg);
-}
-
 .btn-row {
   display: flex;
   flex-wrap: wrap;
@@ -644,7 +634,7 @@ img {
   align-items: center;
   gap: 14px;
   width: fit-content;
-  margin: 32px 0 24px;
+  margin: 32px 0 0;
   padding: 14px 20px 14px 16px;
   background: var(--card);
   border: 1px solid var(--line);
@@ -668,12 +658,6 @@ img {
   font-size: 22px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-}
-
-/* Keeps the button on its own line under the clock. */
-.contact-intro .btn {
-  display: flex;
-  width: fit-content;
 }
 
 .contact-tiles {

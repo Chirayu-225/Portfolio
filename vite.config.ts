@@ -6,14 +6,7 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   plugins: [
     sveltekit({
-      adapter: adapter({ pages: 'build', assets: 'build', precompress: false, strict: true }),
-      prerender: {
-        // static/resume.pdf is added by hand. Until it exists, do not fail the build on that one link.
-        handleHttpError: ({ path, message }) => {
-          if (path === '/resume.pdf') return;
-          throw new Error(message);
-        }
-      }
+      adapter: adapter({ pages: 'build', assets: 'build', precompress: false, strict: true })
     })
   ]
 });

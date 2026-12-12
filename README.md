@@ -4,10 +4,6 @@ A static portfolio built with SvelteKit, TypeScript and plain CSS. Every page is
 
 All text lives in `src/lib/content.ts`. Screenshots are in `static/images/`.
 
-## Before you publish
-
-Put your resume at `static/resume.pdf`. After that, remove the `prerender.handleHttpError` block from `vite.config.ts` so a missing file fails the build.
-
 ## Run
 
 ```sh
