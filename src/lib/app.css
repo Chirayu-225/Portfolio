@@ -184,16 +184,16 @@ img {
 /* Header ------------------------------------------------------------------ */
 .site-header {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px 32px;
+  gap: 16px;
   padding-top: 28px;
   padding-bottom: 28px;
   font-family: var(--font-ui);
 }
 
 .brand {
+  margin-right: auto;
+  white-space: nowrap;
   font-size: 22px;
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -219,32 +219,34 @@ img {
 }
 
 .toggle {
-  font: inherit;
-  font-size: 16px;
-  font-weight: 700;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: 32px;
+  padding: 0;
   color: var(--ink);
-  background: transparent;
-  border: 2px solid var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 6px 14px;
-  min-height: 40px;
   cursor: pointer;
 }
 
 .toggle:hover {
-  background: var(--ink);
-  color: var(--bg);
+  color: var(--accent);
 }
 
-.toggle .to-light {
+.toggle .icon-sun {
   display: none;
 }
 
-[data-theme='dark'] .toggle .to-light {
-  display: inline;
+[data-theme='dark'] .toggle .icon-sun {
+  display: block;
 }
 
-[data-theme='dark'] .toggle .to-dark {
+[data-theme='dark'] .toggle .icon-moon {
   display: none;
 }
 
@@ -350,66 +352,13 @@ img {
   background: var(--card);
   border: 2px solid var(--ink);
   border-radius: var(--radius);
-  padding: 28px;
-}
-
-.card-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 16px;
-  font-family: var(--font-ui);
-}
-
-.card-head h2 {
-  font-size: 26px;
-}
-
-.card-tag {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--muted2);
-}
-
-.bars {
-  display: grid;
-  gap: 14px;
-  margin: 28px 0;
-  font-family: var(--font-ui);
-}
-
-.bar {
-  display: grid;
-  grid-template-columns: 56px 1fr 44px;
-  align-items: center;
-  gap: 12px;
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.bar-track {
-  height: 18px;
-  background: var(--bg);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-
-.bar-fill {
-  height: 100%;
-  background: var(--accent);
-  border-radius: var(--radius);
-}
-
-.bar-value {
-  text-align: right;
-  color: var(--muted);
+  padding: 24px;
 }
 
 .notice {
   background: var(--ok-bg);
   color: var(--ok-text);
-  border-radius: var(--radius);
+  border-radius: 4px;
   padding: 14px 16px;
   font-family: var(--font-ui);
   font-size: 16px;
@@ -671,6 +620,10 @@ img {
 
 /* Contact ----------------------------------------------------------------- */
 .contact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 64px;
+  align-items: center;
   padding-top: 96px;
   padding-bottom: 96px;
   scroll-margin-top: 0;
@@ -678,35 +631,109 @@ img {
 
 .contact h2 {
   font-size: clamp(40px, 8vw, 72px);
-  max-width: 14em;
 }
 
-.contact-links {
+.contact-lead {
+  max-width: 28em;
+  margin-top: 24px;
+  color: var(--muted);
+}
+
+.clock {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px 32px;
-  margin-top: 36px;
+  align-items: center;
+  gap: 14px;
+  width: fit-content;
+  margin: 32px 0 24px;
+  padding: 14px 20px 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   font-family: var(--font-ui);
-  font-size: 22px;
-  font-weight: 700;
+  line-height: 1.3;
 }
 
-.contact-links a {
+.clock svg {
+  flex: none;
   color: var(--accent);
 }
 
-.contact-links a:hover {
-  color: var(--ink);
+.clock-place {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--muted2);
 }
 
-.site-footer {
-  border-top: 2px solid var(--ink);
-  padding-top: 20px;
-  padding-bottom: 40px;
+.clock-time {
+  font-size: 22px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keeps the button on its own line under the clock. */
+.contact-intro .btn {
+  display: flex;
+  width: fit-content;
+}
+
+.contact-tiles {
+  display: grid;
+  gap: 16px;
+}
+
+.contact-tile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
   font-family: var(--font-ui);
-  font-size: 15px;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.contact-tile:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.contact-tile > svg {
+  flex: none;
+  color: var(--muted2);
+}
+
+.contact-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: var(--ok-bg);
+  color: var(--ok-text);
+  border-radius: var(--radius);
+}
+
+.contact-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-name {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.contact-handle {
+  display: block;
+  font-size: 16px;
   font-weight: 500;
   color: var(--muted2);
+  overflow-wrap: anywhere;
 }
 
 /* Project page ------------------------------------------------------------ */
@@ -734,8 +761,15 @@ img {
   font-size: clamp(36px, 6.4vw, 64px);
 }
 
-.project-hero .lead {
+.bullets {
+  list-style: disc;
+  display: grid;
+  gap: 14px;
+  max-width: 34em;
   margin-top: 24px;
+  padding-left: 26px;
+  font-size: 21px;
+  color: var(--muted);
 }
 
 .project-block {
@@ -876,7 +910,8 @@ img {
   }
 
   .add-grid,
-  .about-grid {
+  .about-grid,
+  .contact {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -905,6 +940,20 @@ img {
     padding: 20px;
   }
 
+  .contact-tile {
+    gap: 12px;
+    padding: 14px 12px;
+  }
+
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .contact-handle {
+    font-size: 14px;
+  }
+
   .warn-block {
     padding: 24px 20px;
   }
@@ -918,4 +967,127 @@ img {
 .proofs-list {
   display: grid;
   gap: 24px;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.tile-label {
+  font-family: var(--font-ui);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .brand {
+    flex: 1;
+  }
+
+  .toggle {
+    order: 2;
+    margin-left: 0;
+  }
+
+  .site-nav {
+    order: 3;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
+
+/* Tiles drop to one column when the card is too narrow for the labels. */
+.hero .card {
+  container-type: inline-size;
+}
+
+@container (max-width: 420px) {
+  .tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+  .site-nav {
+    gap: 8px 18px;
+  }
+}
+
+@media (min-width: 641px) {
+  .site-nav {
+    flex-wrap: nowrap;
+  }
+}
+
+/* Flow diagram ------------------------------------------------------------ */
+.diagram {
+  max-width: 900px;
+  font-family: var(--font-ui);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.diagram-link {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 0;
+  color: var(--accent);
+}
+
+.diagram-row {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.diagram-node {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  overflow-wrap: break-word;
+}
+
+.diagram-between {
+  align-self: center;
+  color: var(--accent);
+}
+
+@media (max-width: 560px) {
+  .diagram-row {
+    flex-direction: column;
+  }
+
+  .diagram-node {
+    flex: none;
+  }
 }

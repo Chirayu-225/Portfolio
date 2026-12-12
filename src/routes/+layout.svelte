@@ -8,10 +8,6 @@
   let { children } = $props();
 </script>
 
-<svelte:head>
-  <meta name="description" content={ui.siteDescription} />
-</svelte:head>
-
 <a class="skip" href="#main">{ui.skipLink}</a>
 
 <header class="wrap site-header">
@@ -20,12 +16,10 @@
     {#each ui.nav as item}
       <a href={item.href}>{item.label}</a>
     {/each}
-    <ThemeToggle />
   </nav>
+  <ThemeToggle />
 </header>
 
 <main id="main">
   {@render children()}
 </main>
-
-<footer class="wrap site-footer">{ui.footer}</footer>

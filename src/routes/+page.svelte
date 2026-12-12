@@ -1,13 +1,57 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import ContactIcon from '#lib/components/ContactIcon.svelte';
+  import TileIcon from '#lib/components/TileIcon.svelte';
   import ProofList from '#lib/components/ProofList.svelte';
   import { about, additional, profile, projects, skills, ui } from '#lib/content';
+
+  const { clock } = ui.contact;
+
+  const contactTiles = [
+    {
+      id: 'email',
+      title: ui.contact.emailLabel,
+      handle: profile.email,
+      href: `mailto:${profile.email}`
+    },
+    {
+      id: 'linkedin',
+      title: ui.contact.linkedinLabel,
+      handle: ui.contact.linkedinHandle,
+      href: profile.linkedin
+    },
+    {
+      id: 'github',
+      title: ui.contact.githubLabel,
+      handle: ui.contact.githubHandle,
+      href: profile.github
+    }
+  ] as const;
+
+  // The page is prerendered, so the time is only filled in once it runs in a browser.
+  let time = $state(clock.placeholder);
+
+  onMount(() => {
+    const format = new Intl.DateTimeFormat('en-US', {
+      timeZone: clock.timeZone,
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true
+    });
+    // Some browsers put a narrow no-break space before AM/PM.
+    const tick = () => (time = format.format(new Date()).replace(/\u202f/g, ' '));
+    tick();
+    const timer = setInterval(tick, 20_000);
+    return () => clearInterval(timer);
+  });
 </script>
 
 <svelte:head>
   <title>{ui.siteTitle}</title>
+  <meta name="description" content={ui.siteDescription} />
 </svelte:head>
 
-<section class="wrap hero grid12" aria-labelledby="hero-title">
+<section class="wrap hero grid12" id="top" aria-labelledby="hero-title">
   <div class="span7">
     <h1 id="hero-title">{ui.hero.title}</h1>
     <p class="lead">{ui.hero.lead}</p>
@@ -18,22 +62,15 @@
   </div>
   <div class="span5">
     <div class="card">
-      <div class="card-head">
-        <h2>{ui.chart.title}</h2>
-        <span class="card-tag">{ui.chart.tag}</span>
-      </div>
-      <ul class="bars">
-        {#each ui.chart.bars as bar}
-          <li class="bar">
-            <span>{bar.label}</span>
-            <span class="bar-track" aria-hidden="true">
-              <span class="bar-fill" style:width="{bar.value}%" style:display="block"></span>
-            </span>
-            <span class="bar-value">{bar.value}%</span>
+      <ul class="tiles">
+        {#each ui.tiles as tile}
+          <li class="tile">
+            <TileIcon id={tile.id} />
+            <span class="tile-label">{tile.label}</span>
           </li>
         {/each}
       </ul>
-      <p class="notice">{ui.chart.notice}</p>
+      <p class="notice">{ui.notice}</p>
     </div>
   </div>
 </section>
@@ -85,8 +122,12 @@
         <p class="add-context">{item.context}</p>
         <p class="add-body">{item.body}</p>
         <span class="pill pill-{item.tone}">{item.fact}</span>
-        {#if item.link}
-          <div class="row-links"><a href={item.link.href}>{item.link.label}</a></div>
+        {#if item.links}
+          <div class="row-links">
+            {#each item.links as link}
+              <a href={link.href}>{link.label}</a>
+            {/each}
+          </div>
         {/if}
         {#if item.image}
           <img
@@ -139,10 +180,33 @@
 </section>
 
 <section class="wrap contact" id="contact" aria-labelledby="contact-title">
-  <h2 id="contact-title">{ui.contact.title}</h2>
-  <div class="contact-links">
-    <a href="mailto:{profile.email}">{profile.email}</a>
-    <a href={profile.linkedin}>{ui.contact.linkedinLabel}</a>
-    <a href={profile.github}>{ui.contact.githubLabel}</a>
+  <div class="contact-intro">
+    <h2 id="contact-title">{ui.contact.title}</h2>
+    <p class="contact-lead">{ui.contact.lead}</p>
+    <div class="clock">
+      <ContactIcon id="clock" />
+      <div>
+        <p class="clock-place">{clock.place}</p>
+        <p class="clock-time">{time} {clock.zoneLabel}</p>
+      </div>
+    </div>
+    <a class="btn btn-fill" href={profile.resume}>{ui.contact.resumeLabel}</a>
   </div>
+  <ul class="contact-tiles">
+    {#each contactTiles as tile}
+      <li>
+        <a class="contact-tile" href={tile.href}>
+          <span class="contact-icon"><ContactIcon id={tile.id} /></span>
+          <span class="contact-text">
+            <span class="contact-name">{tile.title}</span>
+            <!-- A long email address wraps before the @, not mid-word. -->
+            <span class="contact-handle">
+              {#each tile.handle.split('@') as part, i}{#if i}<wbr />@{/if}{part}{/each}
+            </span>
+          </span>
+          <ContactIcon id="chevron" />
+        </a>
+      </li>
+    {/each}
+  </ul>
 </section>
