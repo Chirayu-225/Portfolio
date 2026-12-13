@@ -1,7 +1,7 @@
 <script lang="ts">
   import ContactIcon from '#lib/components/ContactIcon.svelte';
   import TileIcon from '#lib/components/TileIcon.svelte';
-  import { about, additional, caseStudies, profile, projects, skills, ui } from '#lib/content';
+  import { about, additional, caseStudies, certificates, profile, projects, skills, ui } from '#lib/content';
   import type { Image } from '#lib/content';
 
   const builtWith = (slug: string) => caseStudies.find((study) => study.slug === slug)?.builtWith ?? [];
@@ -160,7 +160,7 @@
           <div class="skill">
             <dt>{skill.group}</dt>
             <dd>
-              <ul class={skill.group === 'Certifications' ? 'stack' : 'inline'}>
+              <ul class="inline">
                 {#each skill.items as item}
                   <li>{item}</li>
                 {/each}
@@ -173,10 +173,32 @@
   </div>
 </section>
 
+<section class="wrap certificates" id="certificates" aria-labelledby="certificates-title">
+  <h2 id="certificates-title">{ui.certificates.title}</h2>
+  <ul class="cert-tiles">
+    {#each certificates as certificate}
+      <li>
+        <a
+          class="contact-tile cert-tile"
+          href={certificate.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="{certificate.name}, {ui.certificates.newTab}"
+        >
+          <span class="contact-name">{certificate.name}</span>
+          <span class="contact-handle">{certificate.issuer}</span>
+          <span class="cert-view">{ui.certificates.view}</span>
+        </a>
+      </li>
+    {/each}
+  </ul>
+</section>
+
 <section class="wrap contact" id="contact" aria-labelledby="contact-title">
   <div class="contact-intro">
     <h2 id="contact-title">{ui.contact.title}</h2>
     <p class="contact-lead">{ui.contact.lead}</p>
+    <p class="contact-lead">{ui.contact.note}</p>
   </div>
   <ul class="contact-tiles">
     {#each contactTiles as tile}

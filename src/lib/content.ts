@@ -113,9 +113,15 @@ export const ui = {
     educationTitle: 'Education',
     skillsTitle: 'Skills'
   },
+  certificates: {
+    title: 'Certificates',
+    view: 'View certificate',
+    newTab: 'opens in a new tab'
+  },
   contact: {
     title: "Let's Connect",
     lead: 'Open to AI Engineer roles. Send me a message or read my code.',
+    note: 'Always eager to connect with peers and industry experts.',
     emailLabel: 'Email',
     linkedinLabel: 'LinkedIn',
     linkedinHandle: 'chirayuprakash2205',
@@ -873,13 +879,24 @@ export const skills: { group: string; items: string[] }[] = [
       'A2A engineering'
     ]
   },
-  { group: 'Cloud and DevOps', items: ['Git and GitHub', 'Docker', 'Render', 'Supabase'] },
+  { group: 'Cloud and DevOps', items: ['Git and GitHub', 'Docker', 'Render', 'Supabase'] }
+];
+
+// Titles match the certificate pages.
+export const certificates: { name: string; issuer: string; href: string }[] = [
   {
-    group: 'Certifications',
-    items: [
-      'Gen AI and GPT Implementation (GeeksforGeeks)',
-      'Deep Learning with TensorFlow (GeeksforGeeks)',
-      'Mastering SQL, basics to advanced (Skillnation)'
-    ]
+    name: 'AWS Certified Cloud Practitioner',
+    issuer: 'Amazon Web Services',
+    href: 'https://cp.certmetrics.com/amazon/en/public/verify/credential/086032abdbc142e7bac29b0c224f03d1'
+  },
+  {
+    name: 'Google Advanced Data Analytics',
+    issuer: 'Google, on Coursera',
+    href: 'https://www.coursera.org/account/accomplishments/professional-cert/0CTW0NL5HX71'
+  },
+  {
+    name: 'Mastering Generative AI and ChatGPT',
+    issuer: 'GeeksforGeeks',
+    href: 'https://media.geeksforgeeks.org/courses/certificates/215c5a3d8da2ec3e67fd148ddfdbcbbe.pdf'
   }
 ];
