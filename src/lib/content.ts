@@ -120,7 +120,6 @@ export const ui = {
   },
   contact: {
     title: "Let's Connect",
-    lead: 'Open to AI Engineer roles. Send me a message or read my code.',
     note: 'Always eager to connect with peers and industry experts.',
     emailLabel: 'Email',
     linkedinLabel: 'LinkedIn',

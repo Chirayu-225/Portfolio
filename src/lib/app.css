@@ -628,10 +628,6 @@ img {
   color: var(--muted);
 }
 
-.contact-lead + .contact-lead {
-  margin-top: 8px;
-}
-
 .contact-tiles {
   display: grid;
   gap: 16px;

@@ -197,7 +197,6 @@
 <section class="wrap contact" id="contact" aria-labelledby="contact-title">
   <div class="contact-intro">
     <h2 id="contact-title">{ui.contact.title}</h2>
-    <p class="contact-lead">{ui.contact.lead}</p>
     <p class="contact-lead">{ui.contact.note}</p>
   </div>
   <ul class="contact-tiles">
