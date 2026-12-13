@@ -11,7 +11,10 @@
 <a class="skip" href="#main">{ui.skipLink}</a>
 
 <header class="wrap site-header">
-  <a class="brand" href="/">{profile.name}</a>
+  <a class="brand" href="/">
+    <img src="/favicon.svg" alt="" width="28" height="28" />
+    {profile.name}
+  </a>
   <nav class="site-nav" aria-label={ui.navLabel}>
     {#each ui.nav as item}
       <a href={item.href}>{item.label}</a>

@@ -73,7 +73,7 @@ export const profile = {
 };
 
 export const ui = {
-  siteTitle: 'Chirayu Prakash, software and AI engineer',
+  siteTitle: 'Chirayu Prakash',
   siteDescription:
     'Portfolio of Chirayu Prakash, a software and AI engineer in Bengaluru who builds AI systems that show their work.',
   nav: [

@@ -9,6 +9,7 @@
 
 <svelte:head>
   <title>{data.title} | {ui.siteTitle}</title>
+  <meta property="og:title" content="{data.title} | {ui.siteTitle}" />
   <meta name="description" content={data.description} />
 </svelte:head>
 

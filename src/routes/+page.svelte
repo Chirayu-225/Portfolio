@@ -30,6 +30,7 @@
 
 <svelte:head>
   <title>{ui.siteTitle}</title>
+  <meta property="og:title" content={ui.siteTitle} />
   <meta name="description" content={ui.siteDescription} />
 </svelte:head>
 
